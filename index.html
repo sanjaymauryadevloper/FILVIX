@@ -146,6 +146,10 @@
 </head>
 <body>
 
+  <datalist id="yearSuggestions">
+    <option value="2027" /><option value="2026" /><option value="2025" /><option value="2024" /><option value="2023" />
+  </datalist>
+
   <!-- QR / TOP 4 POPUP PREVIEW MODAL -->
   <div class="qr-modal" id="qrModal">
     <div class="qr-box">
@@ -206,7 +210,7 @@
       <input type="hidden" id="editId" value="" />
 
       <div class="autofetch-box">
-        <label style="font-size:12.5px;font-weight:bold;color:#60a5fa;display:block;margin-bottom:6px;">⚡ TMDb + OMDb Auto-Fill (Name, TMDb URL/ID, या IMDb ID tt... — Auto Fallback):</label>
+        <label style="font-size:12.5px;font-weight:bold;color:#60a5fa;display:block;margin-bottom:6px;">⚡ TMDb + OMDb Auto-Fill (Name, TMDb URL/ID, या IMDb ID tt... — Auto Category + Fallback):</label>
         <div class="autofetch-row">
           <input type="text" id="autoFetchQuery" style="flex:1;min-width:190px;background:#0d1324;border:1px solid #3b82f6;color:#fff;padding:8px 10px;border-radius:6px;font-size:13.5px;" placeholder="e.g. Dune, Pushpa 2, tt3896198, या TMDb ID" />
           <button type="button" class="autofetch-btn" id="autoFetchBtn">✨ Auto Fill</button>
@@ -270,7 +274,7 @@
         <button type="button" class="btn-pin" style="margin-top:8px;" onclick="copyReelPreview()">📋 Copy Reel Caption &amp; Hashtags</button>
       </div>
 
-      <div class="form-group"><label>📂 Select Categories (32 Options):</label><div class="chip-grid" id="catCheckboxes"><label class="chip"><input type="checkbox" value="Bollywood" checked /> Bollywood</label><label class="chip"><input type="checkbox" value="Hollywood" /> Hollywood</label><label class="chip"><input type="checkbox" value="South Movies" /> South Movies</label><label class="chip"><input type="checkbox" value="Web Series" id="wsCatCheck" /> Web Series</label><label class="chip"><input type="checkbox" value="Anime" /> Anime</label><label class="chip"><input type="checkbox" value="K-Drama" /> K-Drama</label><label class="chip"><input type="checkbox" value="Cartoon" /> Cartoon</label><label class="chip"><input type="checkbox" value="Documentary" /> Documentary</label><label class="chip"><input type="checkbox" value="Action" /> Action</label><label class="chip"><input type="checkbox" value="Thriller" /> Thriller</label><label class="chip"><input type="checkbox" value="Comedy" /> Comedy</label><label class="chip"><input type="checkbox" value="Romance" /> Romance</label><label class="chip"><input type="checkbox" value="Horror" /> Horror</label><label class="chip"><input type="checkbox" value="Sci-Fi" /> Sci-Fi</label><label class="chip"><input type="checkbox" value="Drama" /> Drama</label><label class="chip"><input type="checkbox" value="Crime" /> Crime</label><label class="chip"><input type="checkbox" value="Mystery" /> Mystery</label><label class="chip"><input type="checkbox" value="Adventure" /> Adventure</label><label class="chip"><input type="checkbox" value="Fantasy" /> Fantasy</label><label class="chip"><input type="checkbox" value="Biography" /> Biography</label><label class="chip"><input type="checkbox" value="Family" /> Family</label><label class="chip"><input type="checkbox" value="Animation" /> Animation</label><label class="chip"><input type="checkbox" value="History" /> History</label><label class="chip"><input type="checkbox" value="War" /> War</label><label class="chip"><input type="checkbox" value="Musical" /> Musical</label><label class="chip"><input type="checkbox" value="Sport" /> Sport</label><label class="chip"><input type="checkbox" value="Superhero" /> Superhero</label><label class="chip"><input type="checkbox" value="Cyberpunk" /> Cyberpunk</label><label class="chip"><input type="checkbox" value="Survival" /> Survival</label><label class="chip"><input type="checkbox" value="Martial Arts" /> Martial Arts</label><label class="chip"><input type="checkbox" value="Mythology" /> Mythology</label><label class="chip"><input type="checkbox" value="18+" /> 18+</label></div></div>
+      <div class="form-group"><label>📂 Select Categories (32 Options — Auto Selected on Fetch):</label><div class="chip-grid" id="catCheckboxes"><label class="chip"><input type="checkbox" value="Bollywood" checked /> Bollywood</label><label class="chip"><input type="checkbox" value="Hollywood" /> Hollywood</label><label class="chip"><input type="checkbox" value="South Movies" /> South Movies</label><label class="chip"><input type="checkbox" value="Web Series" id="wsCatCheck" /> Web Series</label><label class="chip"><input type="checkbox" value="Anime" /> Anime</label><label class="chip"><input type="checkbox" value="K-Drama" /> K-Drama</label><label class="chip"><input type="checkbox" value="Cartoon" /> Cartoon</label><label class="chip"><input type="checkbox" value="Documentary" /> Documentary</label><label class="chip"><input type="checkbox" value="Action" /> Action</label><label class="chip"><input type="checkbox" value="Thriller" /> Thriller</label><label class="chip"><input type="checkbox" value="Comedy" /> Comedy</label><label class="chip"><input type="checkbox" value="Romance" /> Romance</label><label class="chip"><input type="checkbox" value="Horror" /> Horror</label><label class="chip"><input type="checkbox" value="Sci-Fi" /> Sci-Fi</label><label class="chip"><input type="checkbox" value="Drama" /> Drama</label><label class="chip"><input type="checkbox" value="Crime" /> Crime</label><label class="chip"><input type="checkbox" value="Mystery" /> Mystery</label><label class="chip"><input type="checkbox" value="Adventure" /> Adventure</label><label class="chip"><input type="checkbox" value="Fantasy" /> Fantasy</label><label class="chip"><input type="checkbox" value="Biography" /> Biography</label><label class="chip"><input type="checkbox" value="Family" /> Family</label><label class="chip"><input type="checkbox" value="Animation" /> Animation</label><label class="chip"><input type="checkbox" value="History" /> History</label><label class="chip"><input type="checkbox" value="War" /> War</label><label class="chip"><input type="checkbox" value="Musical" /> Musical</label><label class="chip"><input type="checkbox" value="Sport" /> Sport</label><label class="chip"><input type="checkbox" value="Superhero" /> Superhero</label><label class="chip"><input type="checkbox" value="Cyberpunk" /> Cyberpunk</label><label class="chip"><input type="checkbox" value="Survival" /> Survival</label><label class="chip"><input type="checkbox" value="Martial Arts" /> Martial Arts</label><label class="chip"><input type="checkbox" value="Mythology" /> Mythology</label><label class="chip"><input type="checkbox" value="18+" /> 18+</label></div></div>
 
       <div class="form-group" style="background:#1c160c;border:1px solid #f59e0b;padding:10px;border-radius:8px;"><label style="color:#ffcc00;">🗣️ Select Audio Languages (32 Options):</label><div class="chip-grid" id="langCheckboxes"><label class="chip"><input type="checkbox" value="Hindi" checked /> Hindi</label><label class="chip"><input type="checkbox" value="Dual Audio" /> Dual Audio</label><label class="chip"><input type="checkbox" value="Multi Audio" /> Multi Audio</label><label class="chip"><input type="checkbox" value="English" /> English</label><label class="chip"><input type="checkbox" value="Tamil" /> Tamil</label><label class="chip"><input type="checkbox" value="Telugu" /> Telugu</label><label class="chip"><input type="checkbox" value="Malayalam" /> Malayalam</label><label class="chip"><input type="checkbox" value="Kannada" /> Kannada</label><label class="chip"><input type="checkbox" value="Punjabi" /> Punjabi</label><label class="chip"><input type="checkbox" value="Bhojpuri" /> Bhojpuri</label><label class="chip"><input type="checkbox" value="Marathi" /> Marathi</label><label class="chip"><input type="checkbox" value="Gujarati" /> Gujarati</label><label class="chip"><input type="checkbox" value="Bengali" /> Bengali</label><label class="chip"><input type="checkbox" value="Odia" /> Odia</label><label class="chip"><input type="checkbox" value="Assamese" /> Assamese</label><label class="chip"><input type="checkbox" value="Urdu" /> Urdu</label><label class="chip"><input type="checkbox" value="Haryanvi" /> Haryanvi</label><label class="chip"><input type="checkbox" value="Rajasthani" /> Rajasthani</label><label class="chip"><input type="checkbox" value="Korean" /> Korean</label><label class="chip"><input type="checkbox" value="Japanese" /> Japanese</label><label class="chip"><input type="checkbox" value="Chinese" /> Chinese</label><label class="chip"><input type="checkbox" value="Spanish" /> Spanish</label><label class="chip"><input type="checkbox" value="French" /> French</label><label class="chip"><input type="checkbox" value="German" /> German</label><label class="chip"><input type="checkbox" value="Italian" /> Italian</label><label class="chip"><input type="checkbox" value="Turkish" /> Turkish</label><label class="chip"><input type="checkbox" value="Russian" /> Russian</label><label class="chip"><input type="checkbox" value="Arabic" /> Arabic</label><label class="chip"><input type="checkbox" value="Thai" /> Thai</label><label class="chip"><input type="checkbox" value="Portuguese" /> Portuguese</label><label class="chip"><input type="checkbox" value="Indonesian" /> Indonesian</label><label class="chip"><input type="checkbox" value="Persian" /> Persian</label></div></div>
 
@@ -375,6 +379,10 @@
     const ADMIN_PER_PAGE = 15;
     let SELECTED_BULK_IDS = new Set();
 
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
     function fetchJsonTimeout(url, ms = 5000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), ms);
@@ -393,13 +401,23 @@
       document.getElementById("qrModalTitle").innerText = "📌 Open Popup Preview (Top 4)";
       document.getElementById("qrCanvasWrap").style.display = "none";
       const wrap = document.getElementById("top4PreviewWrap"); wrap.style.display = "block";
-      wrap.innerHTML = `<div class="popup-prev-grid">${top4.map(m=>`<div class="popup-prev-card"><img src="${enhancePosterQuality(m.poster)}" onerror="this.style.opacity='0.3'" /><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${m.title}</div><div style="color:#ffcc00;font-size:10px;">${m.pinned?'📌 PINNED':'🔥 AUTO'} • ${m.badge||'4K'}</div></div>`).join("")}</div>`;
+      wrap.innerHTML = `<div class="popup-prev-grid">${top4.map(m=>`<div class="popup-prev-card"><img src="${escapeHtml(enhancePosterQuality(m.poster))}" onerror="this.style.opacity='0.3'" /><div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(m.title)}</div><div style="color:#ffcc00;font-size:10px;">${m.pinned?'📌 PINNED':'🔥 AUTO'} • ${escapeHtml(m.badge||'4K')}</div></div>`).join("")}</div>`;
       document.getElementById("qrModal").style.display = "flex";
     };
 
     const STYLE_ICON_MAP = { ig: "📸", tg: "✈️", wa: "💬", yt: "▶️", fb: "📘", custom: "🔗" };
-    onValue(socialLinksRef, s => { const d = s.val() || {}, k = Object.keys(d); document.getElementById("socialLinksManageList").innerHTML = k.length ? k.map(x=>`<div class="m-item" style="margin-bottom:0;"><div style="flex:1;overflow:hidden;"><div style="font-size:13px;font-weight:bold;color:#ffcc00;">${d[x].icon||'🔗'} ${d[x].name}</div><div style="font-size:11.5px;color:#94a3b8;">${d[x].url}</div></div><button class="btn-del" onclick="deleteSocialLink('${x}')">Delete</button></div>`).join("") : "<p style='font-size:12px;color:#94a3b8;'>No custom links.</p>"; });
-    document.getElementById("addSocialLinkBtn").onclick = async () => { const name = document.getElementById("socNameInput").value.trim(), style = document.getElementById("socStyleSelect").value, url = document.getElementById("socUrlInput").value.trim(); if (!name||!url) return alert("Name & URL required!"); await set(push(socialLinksRef), { name, style, icon: STYLE_ICON_MAP[style]||'🔗', url, createdAt: Date.now() }); document.getElementById("socNameInput").value = ""; document.getElementById("socUrlInput").value = ""; alert("✅ Live!"); };
+    onValue(socialLinksRef, s => {
+      const d = s.val() || {}, k = Object.keys(d);
+      document.getElementById("socialLinksManageList").innerHTML = k.length
+        ? k.map(x => `<div class="m-item" style="margin-bottom:0;"><div style="flex:1;overflow:hidden;"><div style="font-size:13px;font-weight:bold;color:#ffcc00;">${escapeHtml(d[x].icon||'🔗')} ${escapeHtml(d[x].name)}</div><div style="font-size:11.5px;color:#94a3b8;">${escapeHtml(d[x].url)}</div></div><button class="btn-del" onclick="deleteSocialLink('${escapeHtml(x)}')">Delete</button></div>`).join("")
+        : "<p style='font-size:12px;color:#94a3b8;'>No custom links.</p>";
+    });
+    document.getElementById("addSocialLinkBtn").onclick = async () => {
+      const name = document.getElementById("socNameInput").value.trim(), style = document.getElementById("socStyleSelect").value, url = document.getElementById("socUrlInput").value.trim();
+      if (!name || !url) return alert("Name & URL required!");
+      await set(push(socialLinksRef), { name, style, icon: STYLE_ICON_MAP[style]||'🔗', url, createdAt: Date.now() });
+      document.getElementById("socNameInput").value = ""; document.getElementById("socUrlInput").value = ""; alert("✅ Live!");
+    };
     window.deleteSocialLink = async k => { if (confirm("Delete?")) await remove(ref(db,"settings/socialLinks/"+k)); };
 
     window.setSeasonPreset = l => { document.getElementById("mSeason").value = l; updateReelPreview(); };
@@ -411,6 +429,7 @@
       setContentType("webseries"); document.getElementById("mTitle").value = `${titlePart} ${yr}`.trim(); document.getElementById("mYear").value = yr;
       if (sMatch) document.getElementById("mSeason").value = sMatch[1].toUpperCase();
       document.getElementById("mBadge").value = qMatch.includes("2160")||qMatch.includes("4K") ? "4K" : qMatch.includes("1080") ? "FHD" : qMatch.includes("480") ? "HDTS" : "HD";
+      applyAutoCategoriesAndLanguages({ rawText: raw, isSeries: true });
       updateReelPreview(); alert("✅ Parsed!");
     };
 
@@ -423,6 +442,56 @@
 
     const TMDB_LANG_MAP = { hi: "Hindi", en: "English", ta: "Tamil", te: "Telugu", ml: "Malayalam", kn: "Kannada", ko: "Korean", ja: "Japanese", zh: "Chinese", es: "Spanish", fr: "French", pa: "Punjabi", mr: "Marathi", bn: "Bengali", gu: "Gujarati", ur: "Urdu", tr: "Turkish", ru: "Russian", ar: "Arabic", th: "Thai", de: "German", it: "Italian", pt: "Portuguese", id: "Indonesian", fa: "Persian" };
 
+    function applyAutoCategoriesAndLanguages({ genres = [], originCountries = [], originalLang = "", rawText = "", isSeries = false }) {
+      const selectedCats = new Set();
+      const gList = Array.isArray(genres) ? genres.map(x => String(x).toLowerCase()) : String(genres || "").toLowerCase().split(",").map(s => s.trim());
+      const cList = Array.isArray(originCountries) ? originCountries.map(x => String(x).toUpperCase()) : String(originCountries || "").toUpperCase().split(",").map(s => s.trim());
+      const combinedText = `${gList.join(" ")} ${rawText || ""}`.toLowerCase();
+
+      const catMap = {
+        "Action": ["action"], "Thriller": ["thriller", "suspense"], "Comedy": ["comedy"],
+        "Romance": ["romance"], "Horror": ["horror"], "Sci-Fi": ["sci-fi", "science fiction"],
+        "Drama": ["drama"], "Crime": ["crime"], "Mystery": ["mystery"], "Adventure": ["adventure"],
+        "Fantasy": ["fantasy"], "Biography": ["biography", "history"], "Family": ["family"],
+        "Animation": ["animation"], "History": ["history"], "War": ["war", "war & politics"],
+        "Musical": ["music", "musical"], "Sport": ["sport"], "Superhero": ["superhero"],
+        "Documentary": ["documentary"], "Anime": ["anime"], "K-Drama": ["k-drama", "kdrama"]
+      };
+      Object.entries(catMap).forEach(([label, keys]) => {
+        if (keys.some(k => combinedText.includes(k))) selectedCats.add(label);
+      });
+
+      const langCode = String(originalLang || "").toLowerCase();
+      const mappedLang = TMDB_LANG_MAP[langCode] || (langCode ? langCode.charAt(0).toUpperCase() + langCode.slice(1) : "");
+      const selectedLangs = new Set();
+      if (mappedLang) selectedLangs.add(mappedLang);
+      String(rawText || "").split(/[,+/|]/).forEach(part => {
+        const clean = part.trim().toLowerCase();
+        if (!clean) return;
+        document.querySelectorAll("#langCheckboxes input").forEach(cb => {
+          if (clean.includes(cb.value.toLowerCase())) selectedLangs.add(cb.value);
+        });
+      });
+
+      if (cList.includes("IN") || selectedLangs.has("Hindi")) selectedCats.add(isSeries ? "Web Series" : "Bollywood");
+      if (cList.includes("KR") || selectedLangs.has("Korean")) selectedCats.add(isSeries ? "K-Drama" : "Web Series");
+      if (cList.includes("JP") || selectedLangs.has("Japanese")) selectedCats.add(selectedCats.has("Animation") ? "Anime" : "Web Series");
+      if (cList.includes("US") || cList.includes("GB") || selectedLangs.has("English")) {
+        if (!selectedCats.has("Bollywood") && !selectedCats.has("South Movies")) selectedCats.add("Hollywood");
+      }
+      if (selectedLangs.has("Tamil") || selectedLangs.has("Telugu") || selectedLangs.has("Malayalam") || selectedLangs.has("Kannada")) {
+        selectedCats.add("South Movies");
+      }
+      if (isSeries) selectedCats.add("Web Series");
+
+      if (selectedCats.size) {
+        document.querySelectorAll("#catCheckboxes input").forEach(cb => { cb.checked = selectedCats.has(cb.value); });
+      }
+      if (selectedLangs.size) {
+        document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = selectedLangs.has(cb.value); });
+      }
+    }
+
     window.applyTmdbItem = async function(type, tmdbId) {
       const st = document.getElementById("autoFetchStatus"), grid = document.getElementById("tmdbResultsGrid");
       st.className = "autofetch-status ok"; st.textContent = "⏳ Loading TMDb details...";
@@ -433,14 +502,15 @@
         const title = type === "tv" ? (d.name || d.original_name) : (d.title || d.original_title);
         const relDate = (type === "tv" ? d.first_air_date : d.release_date) || "";
         const yr = relDate ? relDate.slice(0, 4) : "2026";
+        const isSeries = type === "tv";
 
-        setContentType(type === "tv" ? "webseries" : "movie");
+        setContentType(isSeries ? "webseries" : "movie");
         document.getElementById("mTitle").value = `${title} ${yr}`.trim();
         document.getElementById("mYear").value = yr;
         if (d.poster_path) document.getElementById("mPoster").value = TMDB_IMG + d.poster_path;
         if (d.overview) document.getElementById("mStory").value = d.overview;
 
-        if (type === "tv" && d.number_of_seasons) {
+        if (isSeries && d.number_of_seasons) {
           document.getElementById("mSeason").value = d.number_of_seasons > 1 ? `S01–S${String(d.number_of_seasons).padStart(2, "0")} COMPLETE` : "S01 COMBINED";
         }
 
@@ -452,18 +522,13 @@
         if (bds.length) document.getElementById("mSS").value = bds.join(", ");
         else if (d.backdrop_path) document.getElementById("mSS").value = TMDB_IMG + d.backdrop_path;
 
-        if (Array.isArray(d.genres) && d.genres.length) {
-          const gNames = d.genres.map(g => g.name.toLowerCase());
-          document.querySelectorAll("#catCheckboxes input").forEach(cb => {
-            cb.checked = gNames.some(gn => gn.includes(cb.value.toLowerCase()) || cb.value.toLowerCase().includes(gn));
-          });
-          if (type === "tv") document.getElementById("wsCatCheck").checked = true;
-        }
-
-        const origLang = TMDB_LANG_MAP[d.original_language];
-        if (origLang) {
-          document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = (cb.value === origLang); });
-        }
+        applyAutoCategoriesAndLanguages({
+          genres: (d.genres || []).map(g => g.name),
+          originCountries: d.origin_country || (d.production_countries || []).map(c => c.iso_3166_1),
+          originalLang: d.original_language,
+          rawText: `${title} ${d.overview || ""}`,
+          isSeries
+        });
 
         const isFuture = relDate && new Date(relDate) > new Date();
         document.getElementById("mComingSoon").value = isFuture ? "true" : "false";
@@ -474,7 +539,7 @@
         grid.style.display = "none";
         updatePreview(); updateReelPreview();
         st.className = "autofetch-status ok";
-        st.textContent = `✅ TMDb Auto-Filled: ${title} (${yr})`;
+        st.textContent = `✅ TMDb Auto-Filled: ${title} (${yr}) — Category & Language Auto-Selected!`;
       } catch (e) {
         st.className = "autofetch-status err"; st.textContent = "⚠️ TMDb detail fetch failed (VPN/DNS issue).";
       }
@@ -482,25 +547,24 @@
 
     async function tryFallbackSources(q) {
       const st = document.getElementById("autoFetchStatus");
-      // 1) OMDb
       try {
         const isId = /^tt\d+$/i.test(q);
         const omdb = await fetchJsonTimeout(`https://www.omdbapi.com/?${isId ? `i=${encodeURIComponent(q)}` : `t=${encodeURIComponent(q)}`}&apikey=${OMDB_API_KEY}`, 5000);
         if (omdb?.Response === "True") {
           const yr = (omdb.Year || "").match(/\d{4}/)?.[0] || "2026";
-          setContentType(omdb.Type === "series" ? "webseries" : "movie");
+          const isSeries = omdb.Type === "series";
+          setContentType(isSeries ? "webseries" : "movie");
           document.getElementById("mTitle").value = `${omdb.Title} ${yr}`.trim();
           document.getElementById("mYear").value = yr;
           if (omdb.Poster && omdb.Poster !== "N/A") document.getElementById("mPoster").value = omdb.Poster.replace("SX300", "SX1200");
           if (omdb.Plot && omdb.Plot !== "N/A") document.getElementById("mStory").value = omdb.Plot;
+          applyAutoCategoriesAndLanguages({ genres: omdb.Genre, originCountries: omdb.Country, rawText: omdb.Language, isSeries });
           updatePreview(); updateReelPreview();
-          st.className = "autofetch-status ok";
-          st.textContent = `✅ OMDb Fallback Filled: ${omdb.Title} (${yr})`;
+          st.className = "autofetch-status ok"; st.textContent = `✅ OMDb Fallback Filled: ${omdb.Title} (${yr})`;
           return true;
         }
       } catch (e) {}
 
-      // 2) TVMaze (Series)
       if (CURRENT_TYPE === "webseries") {
         try {
           const show = await fetchJsonTimeout(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`, 5000);
@@ -509,15 +573,14 @@
             if (show.premiered) document.getElementById("mYear").value = show.premiered.slice(0, 4);
             if (show.image?.original) document.getElementById("mPoster").value = show.image.original;
             if (show.summary) document.getElementById("mStory").value = show.summary.replace(/<[^>]+>/g, "").slice(0, 260);
+            applyAutoCategoriesAndLanguages({ genres: show.genres || [], originCountries: show.network?.country?.code ? [show.network.country.code] : [], rawText: show.language || "", isSeries: true });
             updatePreview(); updateReelPreview();
-            st.className = "autofetch-status ok";
-            st.textContent = `✅ TVMaze Fallback Filled: ${show.name}`;
+            st.className = "autofetch-status ok"; st.textContent = `✅ TVMaze Fallback Filled: ${show.name}`;
             return true;
           }
         } catch (e) {}
       }
 
-      // 3) iTunes (Movies)
       try {
         const it = await fetchJsonTimeout(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=1`, 5000);
         const item = it?.results?.[0];
@@ -527,9 +590,9 @@
           document.getElementById("mYear").value = yr;
           if (item.artworkUrl100) document.getElementById("mPoster").value = item.artworkUrl100.replace("100x100bb", "1200x1800bb");
           if (item.longDescription || item.shortDescription) document.getElementById("mStory").value = (item.longDescription || item.shortDescription).slice(0, 280);
+          applyAutoCategoriesAndLanguages({ genres: item.primaryGenreName || "", rawText: item.trackName, isSeries: false });
           updatePreview(); updateReelPreview();
-          st.className = "autofetch-status ok";
-          st.textContent = `✅ iTunes Fallback Filled: ${item.trackName}`;
+          st.className = "autofetch-status ok"; st.textContent = `✅ iTunes Fallback Filled: ${item.trackName}`;
           return true;
         }
       } catch (e) {}
@@ -564,7 +627,7 @@
               const name = r.media_type === "tv" ? r.name : r.title;
               const yr = ((r.media_type === "tv" ? r.first_air_date : r.release_date) || "").slice(0, 4);
               const img = r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : "";
-              return `<div class="tmdb-card" onclick="applyTmdbItem('${r.media_type}', ${r.id})"><img src="${img}" onerror="this.style.opacity='0.25'" /><div class="tmdb-card-title">${name}</div><div class="tmdb-card-meta">${r.media_type.toUpperCase()} • ${yr || "—"}</div></div>`;
+              return `<div class="tmdb-card" onclick="applyTmdbItem('${r.media_type}', ${Number(r.id)})"><img src="${escapeHtml(img)}" onerror="this.style.opacity='0.25'" /><div class="tmdb-card-title">${escapeHtml(name)}</div><div class="tmdb-card-meta">${escapeHtml(r.media_type.toUpperCase())} • ${escapeHtml(yr || "—")}</div></div>`;
             }).join("");
             grid.style.display = "grid";
             st.className = "autofetch-status ok"; st.textContent = `✅ ${hits.length} TMDb results mile — click karke choose karein:`;
@@ -594,7 +657,7 @@
       document.getElementById("trTotalVisitors").innerText = Number(totals.visitors)||0; document.getElementById("trTotalViews").innerText = Number(totals.views)||0;
       const pj = Number(demand.playerjet)||0, dw = Number(demand.diskwala)||0, tot = Math.max(pj+dw,1);
       document.getElementById("demandMeterBox").innerHTML = `<div class="meter-row"><div class="meter-lbl"><span style="color:#ff4d4d;">⚡ PlayerJet (${pj})</span><span style="color:#38bdf8;">⬇️ Diskwala (${dw})</span></div><div class="meter-track" style="display:flex;"><div class="meter-fill" style="width:${Math.round(pj/tot*100)}%;background:#e50914;"></div><div class="meter-fill" style="width:${Math.round(dw/tot*100)}%;background:#0088ff;"></div></div></div>`;
-      document.getElementById("dailyTrafficList").innerHTML = Object.keys(daily).sort((a,b)=>b.localeCompare(a)).slice(0,20).map(d=>`<div class="day-row"><strong>📅 ${d}</strong><span style="color:#4ade80;">👤 ${daily[d].visitors||0}</span><span style="color:#38bdf8;">📄 ${daily[d].views||0}</span></div>`).join("") || "<p style='color:#777;'>No data.</p>";
+      document.getElementById("dailyTrafficList").innerHTML = Object.keys(daily).sort((a,b)=>b.localeCompare(a)).slice(0,20).map(d=>`<div class="day-row"><strong>📅 ${escapeHtml(d)}</strong><span style="color:#4ade80;">👤 ${Number(daily[d].visitors)||0}</span><span style="color:#38bdf8;">📄 ${Number(daily[d].views)||0}</span></div>`).join("") || "<p style='color:#777;'>No data.</p>";
     });
 
     window.switchTab = tab => { ["upload","traffic","reports","requests","comments","tools"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none"); document.querySelectorAll(".tab-btn").forEach((b,i)=>b.classList.toggle("active",["upload","traffic","reports","requests","comments","tools"][i]===tab)); };
@@ -602,10 +665,10 @@
     window.setAdminListFilter = (f, el) => { ADMIN_LIST_FILTER = f; ADMIN_PAGE = 1; document.querySelectorAll(".adm-pill").forEach(p=>p.classList.remove("active")); if (el) el.classList.add("active"); renderMoviesList(); };
     window.clearAdminSearch = () => { document.getElementById("adminSearchInput").value = ""; ADMIN_PAGE = 1; renderMoviesList(); };
     window.setContentType = type => { CURRENT_TYPE = type; document.getElementById("typeMovieBtn").classList.toggle("active",type==="movie"); document.getElementById("typeSeriesBtn").classList.toggle("active",type==="webseries"); document.getElementById("titleLabel").innerText = type==="webseries"?"Web Series Title *":"Movie Title *"; document.getElementById("seasonGroup").style.display = type==="webseries"?"block":"none"; document.getElementById("movieLinksSection").style.display = type==="movie"?"block":"none"; document.getElementById("seriesLinksSection").style.display = type==="webseries"?"block":"none"; if (type==="webseries") { document.getElementById("wsCatCheck").checked = true; if (!document.getElementById("episodesContainer").children.length) addEpisodeRow("Episode 1"); } };
-    window.addEpisodeRow = (name="",pj="",dw="") => { const c = document.getElementById("episodesContainer"), label = name||`Episode ${c.children.length+1}`, d = document.createElement("div"); d.className = "ep-card"; d.innerHTML = `<div class="ep-head"><span>🎬 ${label}</span><button type="button" class="btn-del" onclick="this.closest('.ep-card').remove()">Remove</button></div><input type="text" class="ep-title" value="${label}" /><input type="text" class="ep-pj" value="${pj}" placeholder="⚡ PlayerJet" /><input type="text" class="ep-dw" value="${dw}" placeholder="⬇️ Diskwala" />`; c.appendChild(d); };
+    window.addEpisodeRow = (name="",pj="",dw="") => { const c = document.getElementById("episodesContainer"), label = name||`Episode ${c.children.length+1}`, d = document.createElement("div"); d.className = "ep-card"; d.innerHTML = `<div class="ep-head"><span>🎬 ${escapeHtml(label)}</span><button type="button" class="btn-del" onclick="this.closest('.ep-card').remove()">Remove</button></div><input type="text" class="ep-title" value="${escapeHtml(label)}" /><input type="text" class="ep-pj" value="${escapeHtml(pj)}" placeholder="⚡ PlayerJet" /><input type="text" class="ep-dw" value="${escapeHtml(dw)}" placeholder="⬇️ Diskwala" />`; c.appendChild(d); };
     window.addBulkEpisodes = (n=5) => { for (let i=0;i<n;i++) addEpisodeRow(); };
     function enhancePosterQuality(u) { return u ? String(u).trim().replace(/=w\d+(-h\d+)?(-[a-zA-Z0-9_-]+)?$/i,"=w1200").replace(/\/s\d+(-c)?\//i,"/s1200/").replace(/image\.tmdb\.org\/t\/p\/w(185|200|300|342|500|780)\//i,"image.tmdb.org/t/p/original/") : ""; }
-    window.updatePreview = () => { const p = enhancePosterQuality(document.getElementById("mPoster").value); document.getElementById("posterPreview").innerHTML = p ? `<img src="${p}" onerror="this.outerHTML='<div class=img-err-tag>⚠️ Broken</div>'" />` : ""; const ss = document.getElementById("mSS").value.split(",").map(s=>enhancePosterQuality(s)).filter(Boolean); document.getElementById("ssPreview").innerHTML = ss.map((u,i)=>`<img src="${u}" onerror="this.outerHTML='<div class=img-err-tag>⚠️ SS #${i+1}</div>'" />`).join(""); };
+    window.updatePreview = () => { const p = enhancePosterQuality(document.getElementById("mPoster").value); document.getElementById("posterPreview").innerHTML = p ? `<img src="${escapeHtml(p)}" onerror="this.outerHTML='<div class=img-err-tag>⚠️ Broken</div>'" />` : ""; const ss = document.getElementById("mSS").value.split(",").map(s=>enhancePosterQuality(s)).filter(Boolean); document.getElementById("ssPreview").innerHTML = ss.map((u,i)=>`<img src="${escapeHtml(u)}" onerror="this.outerHTML='<div class=img-err-tag>⚠️ SS #${i+1}</div>'" />`).join(""); };
     window.scanBrokenPosters = () => { const box = document.getElementById("brokenPosterScanResult"), keys = Object.keys(MOVIES_MAP); let broken=[], done=0; keys.forEach(id=>{ const img=new Image(); img.onload=()=>{done++;if(done===keys.length)showR();}; img.onerror=()=>{broken.push({id,title:MOVIES_MAP[id].title});done++;if(done===keys.length)showR();}; img.src=enhancePosterQuality(MOVIES_MAP[id].poster); }); function showR(){ box.innerHTML = broken.length?`<div style="background:#2d1114;border:1px solid #ef4444;padding:8px;border-radius:6px;font-size:12px;">⚠️ ${broken.length} broken posters.</div>`:`<div style="background:#0f291a;border:1px solid #22c55e;color:#4ade80;padding:8px;border-radius:6px;font-size:12px;">✅ All ${keys.length} posters OK!</div>`; } };
     window.openQrGenerator = id => { const m = MOVIES_MAP[id]; if (!m) return; document.getElementById("qrModalTitle").innerText = "Filvix HD Hub • QR"; document.getElementById("top4PreviewWrap").style.display="none"; document.getElementById("qrCanvasWrap").style.display="block"; document.getElementById("qrMovieLabel").innerText = m.title; document.getElementById("qrModal").style.display="flex"; const c=document.getElementById("qrCanvas"), ctx=c.getContext("2d"), img=new Image(); img.crossOrigin="anonymous"; img.onload=()=>ctx.drawImage(img,10,10,240,240); img.src=`https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=${encodeURIComponent(`${SITE_URL}/#${id}`)}`; document.getElementById("downloadQrPngBtn").onclick=()=>{const a=document.createElement("a");a.download="FilvixHDHub-QR.png";a.href=c.toDataURL("image/png");a.click();}; };
     window.copySocialPromo = id => { const m = MOVIES_MAP[id]; if (!m) return; navigator.clipboard.writeText(`${m.audioDialogue?`🎙️ "${m.audioDialogue}"\n\n`:""}🎬 *${m.title}* (${m.year||'2026'})\n👉 ${SITE_URL}/#${id}\n#FilvixHDHub #4KMovies #viral #trending #reelsinstagram`); alert("✅ Copied!"); };
@@ -623,27 +686,27 @@
       const pinEl = document.getElementById("admPinned"); pinEl.innerText = `${pinCnt} / 4`; pinEl.style.color = pinCnt > 4 ? "#f87171" : "#ffcc00";
       document.getElementById("admAudio").innerText = keys.filter(k=>MOVIES_MAP[k].audioDialogue||MOVIES_MAP[k].audioSampleUrl).length;
       document.getElementById("admSeries").innerText = keys.filter(k=>MOVIES_MAP[k].type==="webseries").length;
-      document.getElementById("topMoviesAnalyticsList").innerHTML = [...keys].sort((a,b)=>(Number(MOVIES_MAP[b].views)||0)-(Number(MOVIES_MAP[a].views)||0)).slice(0,10).map((id,i)=>`<div class="day-row"><strong>#${i+1} ${MOVIES_MAP[id].title}</strong><span>👁️ ${MOVIES_MAP[id].views||0}</span><span style="color:#4ade80;">⚡ ${MOVIES_MAP[id].downloads||0}</span></div>`).join("");
+      document.getElementById("topMoviesAnalyticsList").innerHTML = [...keys].sort((a,b)=>(Number(MOVIES_MAP[b].views)||0)-(Number(MOVIES_MAP[a].views)||0)).slice(0,10).map((id,i)=>`<div class="day-row"><strong>#${i+1} ${escapeHtml(MOVIES_MAP[id].title)}</strong><span>👁️ ${Number(MOVIES_MAP[id].views)||0}</span><span style="color:#4ade80;">⚡ ${Number(MOVIES_MAP[id].downloads)||0}</span></div>`).join("");
 
       const q = document.getElementById("adminSearchInput").value.toLowerCase().trim(); document.getElementById("adminClearSearch").style.display = q?"block":"none";
       const filtered = keys.filter(id=>{ const m=MOVIES_MAP[id]||{}; if(ADMIN_LIST_FILTER==="pinned"&&!m.pinned)return false; if(ADMIN_LIST_FILTER==="reported"&&!repSet.has(id))return false; if(ADMIN_LIST_FILTER==="movie"&&m.type==="webseries")return false; if(ADMIN_LIST_FILTER==="webseries"&&m.type!=="webseries")return false; if(ADMIN_LIST_FILTER==="audio"&&!(m.audioDialogue||m.audioSampleUrl))return false; if(ADMIN_LIST_FILTER==="coming"&&!m.comingSoon)return false; return !q||[m.title,m.year,m.language,m.badge,m.franchise].join(" ").toLowerCase().includes(q); });
       document.getElementById("admMatchInfo").innerText = (q||ADMIN_LIST_FILTER!=="all")?`Showing ${filtered.length} / ${keys.length}`:"";
       const totalPages = Math.max(1, Math.ceil(filtered.length/ADMIN_PER_PAGE)); if (ADMIN_PAGE>totalPages) ADMIN_PAGE=totalPages;
       const pageKeys = filtered.slice((ADMIN_PAGE-1)*ADMIN_PER_PAGE, ADMIN_PAGE*ADMIN_PER_PAGE);
-      document.getElementById("listContainer").innerHTML = pageKeys.map(id=>{ const m=MOVIES_MAP[id], rObj=REACTIONS_MAP[id]||{}, reacts=["excellent","loved","thanks","wow","sad"].reduce((s,k)=>s+(Number(rObj[k])||0),0), isRep=repSet.has(id); return `<div class="m-item" style="${isRep?'border-color:#ef4444;':''}"><input type="checkbox" class="m-chk" ${SELECTED_BULK_IDS.has(id)?'checked':''} onchange="toggleBulkSelect('${id}',this.checked)" /><div class="m-info"><img src="${enhancePosterQuality(m.poster)}" onerror="this.style.opacity='0.3'" /><div class="m-meta"><div class="m-name">${m.pinned?'📌 ':''}${isRep?'⚠️ ':''}[${m.badge||'4K'}] ${m.title}</div><div class="m-sub">👁️ ${m.views||0} • ⚡ ${m.downloads||0} • ❤️ ${reacts}</div></div></div><div class="m-actions"><button class="btn-pin ${m.pinned?'pinned':''}" onclick="togglePinMovie('${id}',${Boolean(m.pinned)})">${m.pinned?'Unpin':'Pin'}</button><button class="btn-qr" onclick="openQrGenerator('${id}')">QR</button><button class="btn-share-copy" onclick="copySocialPromo('${id}')">📋</button><button class="btn-clone" onclick="cloneMovie('${id}')">Clone</button><button class="btn-edit" onclick="editMovie('${id}')">Edit</button><button class="btn-del" onclick="deleteMovie('${id}')">Del</button></div></div>`; }).join("") || "<p style='color:#777;'>No items.</p>";
+      document.getElementById("listContainer").innerHTML = pageKeys.map(id=>{ const m=MOVIES_MAP[id], rObj=REACTIONS_MAP[id]||{}, reacts=["excellent","loved","thanks","wow","sad"].reduce((s,k)=>s+(Number(rObj[k])||0),0), isRep=repSet.has(id); return `<div class="m-item" style="${isRep?'border-color:#ef4444;':''}"><input type="checkbox" class="m-chk" ${SELECTED_BULK_IDS.has(id)?'checked':''} onchange="toggleBulkSelect('${escapeHtml(id)}',this.checked)" /><div class="m-info"><img src="${escapeHtml(enhancePosterQuality(m.poster))}" onerror="this.style.opacity='0.3'" /><div class="m-meta"><div class="m-name">${m.pinned?'📌 ':''}${isRep?'⚠️ ':''}[${escapeHtml(m.badge||'4K')}] ${escapeHtml(m.title)}</div><div class="m-sub">👁️ ${Number(m.views)||0} • ⚡ ${Number(m.downloads)||0} • ❤️ ${reacts}</div></div></div><div class="m-actions"><button class="btn-pin ${m.pinned?'pinned':''}" onclick="togglePinMovie('${escapeHtml(id)}',${Boolean(m.pinned)})">${m.pinned?'Unpin':'Pin'}</button><button class="btn-qr" onclick="openQrGenerator('${escapeHtml(id)}')">QR</button><button class="btn-share-copy" onclick="copySocialPromo('${escapeHtml(id)}')">📋</button><button class="btn-clone" onclick="cloneMovie('${escapeHtml(id)}')">Clone</button><button class="btn-edit" onclick="editMovie('${escapeHtml(id)}')">Edit</button><button class="btn-del" onclick="deleteMovie('${escapeHtml(id)}')">Del</button></div></div>`; }).join("") || "<p style='color:#777;'>No items.</p>";
       document.getElementById("adminPaginationBar").innerHTML = totalPages>1?`<div class="adm-page-bar"><button class="adm-pg-btn" ${ADMIN_PAGE<=1?'disabled':''} onclick="ADMIN_PAGE--;renderMoviesList()">← Prev</button><span style="color:#ffcc00;font-weight:bold;">${ADMIN_PAGE}/${totalPages}</span><button class="adm-pg-btn" ${ADMIN_PAGE>=totalPages?'disabled':''} onclick="ADMIN_PAGE++;renderMoviesList()">Next →</button></div>`:"";
       renderRequestsList();
     };
 
-    function renderRequestsList() { const keys=Object.keys(REQS_MAP).sort((a,b)=>(REQS_MAP[b].time||0)-(REQS_MAP[a].time||0)); document.getElementById("admReqs").innerText=keys.length; document.getElementById("reqBadge").innerText=keys.length; const opts=Object.keys(MOVIES_MAP).map(id=>`<option value="${id}">${MOVIES_MAP[id].title}</option>`).join(""); document.getElementById("requestsList").innerHTML=keys.map(id=>{ const r=REQS_MAP[id]; return `<div class="m-item"><div style="flex:1;"><strong>🎬 ${r.movie}</strong><div style="font-size:11px;color:#aaa;">ID: ${id} • <span style="color:${r.status==='Uploaded'?'#4ade80':'#fbbf24'}">${r.status||'Pending'}</span></div><select id="pick-${id}" style="margin-top:6px;background:#111;color:#fff;border:1px solid #444;padding:5px;border-radius:5px;width:100%;"><option value="">-- Link Uploaded Movie --</option>${opts}</select></div><div class="m-actions"><button class="btn-done" onclick="fulfillReq('${id}')">✔ Done</button><button class="btn-del" onclick="deleteReq('${id}')">Del</button></div></div>`; }).join("") || "<p style='color:#777;'>No requests.</p>"; }
+    function renderRequestsList() { const keys=Object.keys(REQS_MAP).sort((a,b)=>(REQS_MAP[b].time||0)-(REQS_MAP[a].time||0)); document.getElementById("admReqs").innerText=keys.length; document.getElementById("reqBadge").innerText=keys.length; const opts=Object.keys(MOVIES_MAP).map(id=>`<option value="${escapeHtml(id)}">${escapeHtml(MOVIES_MAP[id].title)}</option>`).join(""); document.getElementById("requestsList").innerHTML=keys.map(id=>{ const r=REQS_MAP[id]; return `<div class="m-item"><div style="flex:1;"><strong>🎬 ${escapeHtml(r.movie)}</strong><div style="font-size:11px;color:#aaa;">ID: ${escapeHtml(id)} • <span style="color:${r.status==='Uploaded'?'#4ade80':'#fbbf24'}">${escapeHtml(r.status||'Pending')}</span></div><select id="pick-${escapeHtml(id)}" style="margin-top:6px;background:#111;color:#fff;border:1px solid #444;padding:5px;border-radius:5px;width:100%;"><option value="">-- Link Uploaded Movie --</option>${opts}</select></div><div class="m-actions"><button class="btn-done" onclick="fulfillReq('${escapeHtml(id)}')">✔ Done</button><button class="btn-del" onclick="deleteReq('${escapeHtml(id)}')">Del</button></div></div>`; }).join("") || "<p style='color:#777;'>No requests.</p>"; }
     window.fulfillReq = async id => { const sel=document.getElementById("pick-"+id); await update(ref(db,"requests/"+id),{status:"Uploaded",fulfilledMovieId:sel?sel.value:""}); alert("✅ Marked Uploaded!"); };
     window.deleteReq = async id => { await remove(ref(db,"requests/"+id)); };
 
     onValue(moviesRef, s => { MOVIES_MAP = s.val()||{}; renderMoviesList(); });
     onValue(reactionsRef, s => { REACTIONS_MAP = s.val()||{}; renderMoviesList(); });
     onValue(reqsRef, s => { REQS_MAP = s.val()||{}; renderRequestsList(); });
-    onValue(reportsRef, s => { REPORTS_MAP = s.val()||{}; const k=Object.keys(REPORTS_MAP); document.getElementById("repBadge").innerText=k.length; document.getElementById("brokenReportsList").innerHTML=k.length?k.map(x=>`<div class="m-item" style="border-color:#ef4444;"><span>⚠️ ${REPORTS_MAP[x].title}</span><div class="m-actions"><button class="btn-edit" onclick="switchTab('upload');editMovie('${REPORTS_MAP[x].movieId}')">Fix</button><button class="btn-done" onclick="remove(ref(db,'reports/${x}'))">Fixed</button></div></div>`).join(""):"<p style='color:#4ade80;'>✅ No reports.</p>"; renderMoviesList(); });
-    onValue(commentsRef, s => { const d=s.val()||{}; let h=""; Object.keys(d).forEach(mId=>Object.keys(d[mId]||{}).forEach(cId=>{h+=`<div class="m-item"><span>💬 ${d[mId][cId].text}</span><button class="btn-del" onclick="remove(ref(db,'comments/${mId}/${cId}'))">Del</button></div>`;})); document.getElementById("adminCommentsList").innerHTML=h||"<p style='color:#777;'>No comments.</p>"; });
+    onValue(reportsRef, s => { REPORTS_MAP = s.val()||{}; const k=Object.keys(REPORTS_MAP); document.getElementById("repBadge").innerText=k.length; document.getElementById("brokenReportsList").innerHTML=k.length?k.map(x=>`<div class="m-item" style="border-color:#ef4444;"><span>⚠️ ${escapeHtml(REPORTS_MAP[x].title)}</span><div class="m-actions"><button class="btn-edit" onclick="switchTab('upload');editMovie('${escapeHtml(REPORTS_MAP[x].movieId)}')">Fix</button><button class="btn-done" onclick="remove(ref(db,'reports/${escapeHtml(x)}'))">Fixed</button></div></div>`).join(""):"<p style='color:#4ade80;'>✅ No reports.</p>"; renderMoviesList(); });
+    onValue(commentsRef, s => { const d=s.val()||{}; let h=""; Object.keys(d).forEach(mId=>Object.keys(d[mId]||{}).forEach(cId=>{h+=`<div class="m-item"><span>💬 ${escapeHtml(d[mId][cId].text)}</span><button class="btn-del" onclick="remove(ref(db,'comments/${escapeHtml(mId)}/${escapeHtml(cId)}'))">Del</button></div>`;})); document.getElementById("adminCommentsList").innerHTML=h||"<p style='color:#777;'>No comments.</p>"; });
 
     window.bulkReplaceLinks = async () => { const oldD=document.getElementById("oldDomainInput").value.trim(), newD=document.getElementById("newDomainInput").value.trim(); if(!oldD||!newD||!confirm(`Replace "${oldD}" with "${newD}"?`))return; const f=["pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"]; let c=0; for(const id of Object.keys(MOVIES_MAP)){const m=MOVIES_MAP[id],p={};let ch=false;f.forEach(x=>{if(m[x]&&String(m[x]).includes(oldD)){p[x]=String(m[x]).split(oldD).join(newD);ch=true;}});if(ch){await update(ref(db,"movies/"+id),p);c++;}} alert(`✅ Updated ${c}.`); };
     onValue(settingsRef, s => { const st=s.val()||{}; document.getElementById("tickerInput").value=st.tickerText||""; document.getElementById("cacheVerInput").value=st.cacheVersion||""; });
@@ -684,7 +747,13 @@
     window.editMovie = id => { const m=MOVIES_MAP[id]; if(!m)return; document.getElementById("editId").value=id; document.getElementById("formHeading").innerText="✏️ Edit Content"; document.getElementById("saveBtn").innerText="💾 Update Live"; document.getElementById("cancelEditBtn").style.display="block"; fillForm(m); };
     window.cloneMovie = id => { const m=MOVIES_MAP[id]; if(!m)return; document.getElementById("editId").value=""; document.getElementById("formHeading").innerText="📋 Cloned Content"; document.getElementById("saveBtn").innerText="🚀 Publish Cloned"; document.getElementById("cancelEditBtn").style.display="block"; fillForm({...m,title:(m.title||"")+" Part 2"}); };
     window.deleteMovie = async id => { if(confirm("Delete?")) { await remove(ref(db,"movies/"+id)); await remove(ref(db,"reactions/"+id)); } };
-    function resetForm() { document.getElementById("editId").value=""; document.getElementById("formHeading").innerText="➕ Add New Movie / Web Series"; document.getElementById("saveBtn").innerText="🚀 Publish Live"; document.getElementById("cancelEditBtn").style.display="none"; document.getElementById("mComingSoon").value="false"; document.getElementById("mPinned").value="false"; document.getElementById("tmdbResultsGrid").style.display="none"; ["autoFetchQuery","mTitle","mPinOrder","mFranchise","mReleaseDate","mPackMeta","rawFilenameInput","mAudioDialogue","mAudioSampleUrl","mAudioReelUrl","mPoster","mTrailer","mStory","mSS","pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"].forEach(id=>document.getElementById(id).value=""); document.getElementById("episodesContainer").innerHTML=""; setContentType("movie"); updatePreview(); updateReelPreview(); }
+    function resetForm() {
+      document.getElementById("editId").value=""; document.getElementById("formHeading").innerText="➕ Add New Movie / Web Series"; document.getElementById("saveBtn").innerText="🚀 Publish Live"; document.getElementById("cancelEditBtn").style.display="none"; document.getElementById("mComingSoon").value="false"; document.getElementById("mPinned").value="false"; document.getElementById("upcomingHint").textContent=""; document.getElementById("tmdbResultsGrid").style.display="none";
+      ["autoFetchQuery","mTitle","mPinOrder","mFranchise","mReleaseDate","mPackMeta","rawFilenameInput","mAudioDialogue","mAudioSampleUrl","mAudioReelUrl","mPoster","mTrailer","mStory","mSS","pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"].forEach(id=>document.getElementById(id).value="");
+      document.querySelectorAll("#catCheckboxes input").forEach(cb => { cb.checked = cb.value === "Bollywood"; });
+      document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = cb.value === "Hindi"; });
+      document.getElementById("episodesContainer").innerHTML=""; setContentType("movie"); updatePreview(); updateReelPreview();
+    }
     document.getElementById("cancelEditBtn").onclick = resetForm;
     updateReelPreview();
   </script>
