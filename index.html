@@ -57,6 +57,11 @@
     .tmdb-card-title { font-size: 11px; font-weight: 700; color: #e2e8f0; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tmdb-card-meta { font-size: 10px; color: #ffcc00; }
 
+    .trailer-admin-box { background: rgba(239,68,68,0.08); border: 1.5px solid #ef4444; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+    .trailer-frame { position: relative; width: 100%; padding-top: 56.25%; border-radius: 8px; overflow: hidden; background: #000; border: 1px solid #333; margin-top: 8px; }
+    .trailer-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .trailer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+
     .audio-admin-highlight { background: linear-gradient(135deg, #210a18 0%, #161224 55%, #231609 100%); border: 2px solid #ff2a85; border-radius: 10px; padding: 13px; margin-bottom: 14px; }
     .audio-admin-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .audio-admin-badge { background: linear-gradient(90deg, #e11d48, #f59e0b); color: #fff; font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 999px; }
@@ -263,6 +268,19 @@
         </div>
       </div>
 
+      <!-- YouTube Trailer Option + Live Embed Preview -->
+      <div class="trailer-admin-box">
+        <div class="form-group" style="margin-bottom:6px;">
+          <label style="color:#ff6b6b;">🎬 YouTube Trailer Link (Auto-Fill + Live Preview)</label>
+          <div class="autofetch-row">
+            <input type="text" id="mTrailer" oninput="updateTrailerPreview()" placeholder="https://www.youtube.com/watch?v=... या youtu.be/..." />
+            <button type="button" class="autofetch-btn" onclick="findYouTubeTrailer()">🔍 Find Trailer</button>
+          </div>
+        </div>
+        <div class="trailer-actions" id="trailerActionsBar"></div>
+        <div class="trailer-frame" id="trailerPreviewFrame" style="display:none;"></div>
+      </div>
+
       <div class="audio-admin-highlight">
         <div class="audio-admin-header"><span class="audio-admin-badge">🎙️ AUDIO SAMPLE DIALOGUE &amp; INSTAGRAM REELS HOOK</span><span style="font-size:11.5px;color:#fbcfe8;font-weight:700;">Viral Reels + Followers Boost</span></div>
         <div class="form-group" style="margin-bottom:9px;"><label style="color:#fde047;">💬 Famous Dialogue / Viral Hook Line</label><input type="text" id="mAudioDialogue" oninput="updateReelPreview()" /></div>
@@ -279,7 +297,6 @@
       <div class="form-group" style="background:#1c160c;border:1px solid #f59e0b;padding:10px;border-radius:8px;"><label style="color:#ffcc00;">🗣️ Select Audio Languages (32 Options):</label><div class="chip-grid" id="langCheckboxes"><label class="chip"><input type="checkbox" value="Hindi" checked /> Hindi</label><label class="chip"><input type="checkbox" value="Dual Audio" /> Dual Audio</label><label class="chip"><input type="checkbox" value="Multi Audio" /> Multi Audio</label><label class="chip"><input type="checkbox" value="English" /> English</label><label class="chip"><input type="checkbox" value="Tamil" /> Tamil</label><label class="chip"><input type="checkbox" value="Telugu" /> Telugu</label><label class="chip"><input type="checkbox" value="Malayalam" /> Malayalam</label><label class="chip"><input type="checkbox" value="Kannada" /> Kannada</label><label class="chip"><input type="checkbox" value="Punjabi" /> Punjabi</label><label class="chip"><input type="checkbox" value="Bhojpuri" /> Bhojpuri</label><label class="chip"><input type="checkbox" value="Marathi" /> Marathi</label><label class="chip"><input type="checkbox" value="Gujarati" /> Gujarati</label><label class="chip"><input type="checkbox" value="Bengali" /> Bengali</label><label class="chip"><input type="checkbox" value="Odia" /> Odia</label><label class="chip"><input type="checkbox" value="Assamese" /> Assamese</label><label class="chip"><input type="checkbox" value="Urdu" /> Urdu</label><label class="chip"><input type="checkbox" value="Haryanvi" /> Haryanvi</label><label class="chip"><input type="checkbox" value="Rajasthani" /> Rajasthani</label><label class="chip"><input type="checkbox" value="Korean" /> Korean</label><label class="chip"><input type="checkbox" value="Japanese" /> Japanese</label><label class="chip"><input type="checkbox" value="Chinese" /> Chinese</label><label class="chip"><input type="checkbox" value="Spanish" /> Spanish</label><label class="chip"><input type="checkbox" value="French" /> French</label><label class="chip"><input type="checkbox" value="German" /> German</label><label class="chip"><input type="checkbox" value="Italian" /> Italian</label><label class="chip"><input type="checkbox" value="Turkish" /> Turkish</label><label class="chip"><input type="checkbox" value="Russian" /> Russian</label><label class="chip"><input type="checkbox" value="Arabic" /> Arabic</label><label class="chip"><input type="checkbox" value="Thai" /> Thai</label><label class="chip"><input type="checkbox" value="Portuguese" /> Portuguese</label><label class="chip"><input type="checkbox" value="Indonesian" /> Indonesian</label><label class="chip"><input type="checkbox" value="Persian" /> Persian</label></div></div>
 
       <div class="form-group"><label>Poster Image URL * (Classic 2:3 Portrait)</label><input type="text" id="mPoster" oninput="updatePreview()" /><div class="preview-box" id="posterPreview"></div></div>
-      <div class="form-group"><label>🎬 YouTube Trailer Link</label><input type="text" id="mTrailer" /></div>
       <div class="form-group"><label>Storyline</label><textarea id="mStory" rows="2"></textarea></div>
       <div class="form-group"><label>Screenshots URLs (Comma-separated)</label><input type="text" id="mSS" oninput="updatePreview()" /><div class="preview-box" id="ssPreview"></div></div>
 
@@ -347,6 +364,23 @@
     <div id="tab-requests" style="display:none;"><h2>📩 User Requests</h2><div id="requestsList"></div></div>
     <div id="tab-comments" style="display:none;"><h2>💬 Comments</h2><div id="adminCommentsList"></div></div>
     <div id="tab-tools" style="display:none;">
+      <div class="tool-card" style="border:1.5px solid #ffcc00;background:linear-gradient(135deg,#1d1608,#14141a);">
+        <h2>🚀 Force App Update &amp; Direct APK Manager</h2>
+        <div class="row-2">
+          <div class="form-group"><label>Latest App Version</label><input type="text" id="appVersionInput" placeholder="e.g. 2.1.0" /></div>
+          <div class="form-group"><label>Min Supported Version</label><input type="text" id="minAppVersionInput" placeholder="e.g. 2.0.0" /></div>
+        </div>
+        <div class="row-2">
+          <div class="form-group"><label>Force Update Lock?</label><select id="forceUpdateSelect"><option value="false">No (Optional Banner)</option><option value="true">Yes (Mandatory Lock)</option></select></div>
+          <div class="form-group"><label>Direct APK URL (GitHub Releases)</label><input type="text" id="apkUrlInput" placeholder="https://github.com/.../releases/latest/download/Filvix-HD-Hub.apk" /></div>
+        </div>
+        <div class="form-group"><label>Update Message</label><input type="text" id="updateMsgInput" placeholder="Naya UI, faster streaming & bug fixes aa gaye hain." /></div>
+        <div class="row-2">
+          <div class="form-group"><label>PlayerJet Play Store Link</label><input type="text" id="playerjetUrlInput" placeholder="https://play.google.com/store/apps/details?id=com.rs.playerjet" /></div>
+          <div class="form-group"><label>DiskWala Play Store Link</label><input type="text" id="diskwalaUrlInput" placeholder="https://play.google.com/store/apps/details?id=com.diskwalaapp" /></div>
+        </div>
+        <button type="button" class="btn-save" style="width:100%;" id="saveForceUpdateBtn">💾 Save Force Update &amp; APK Settings</button>
+      </div>
       <div class="tool-card" style="border:1.5px solid #e11d48;background:linear-gradient(135deg,#1d0c16,#16161d);">
         <h2>🌐 Social Media Links Manager</h2>
         <div class="row-2"><div class="form-group"><input type="text" id="socNameInput" placeholder="Name" /></div><div class="form-group"><select id="socStyleSelect"><option value="ig">📸 Instagram</option><option value="tg">✈️ Telegram</option><option value="wa">💬 WhatsApp</option><option value="yt">▶️ YouTube</option><option value="fb">📘 Facebook</option><option value="custom">🔗 Custom</option></select></div></div>
@@ -382,6 +416,50 @@
     function escapeHtml(str) {
       return String(str ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
+
+    function extractYouTubeId(url) {
+      const m = String(url || "").match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : "";
+    }
+
+    window.updateTrailerPreview = function() {
+      const raw = document.getElementById("mTrailer").value.trim();
+      const ytId = extractYouTubeId(raw);
+      const frame = document.getElementById("trailerPreviewFrame");
+      const bar = document.getElementById("trailerActionsBar");
+
+      if (!raw) { frame.style.display = "none"; frame.innerHTML = ""; bar.innerHTML = ""; return; }
+      if (ytId) {
+        frame.style.display = "block";
+        frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen></iframe>`;
+        bar.innerHTML = `<a href="https://www.youtube.com/watch?v=${ytId}" target="_blank" rel="noopener" class="btn-edit">▶️ Open on YouTube</a><button type="button" class="btn-del" onclick="document.getElementById('mTrailer').value='';updateTrailerPreview()">Clear</button>`;
+      } else {
+        frame.style.display = "none"; frame.innerHTML = "";
+        bar.innerHTML = `<a href="${escapeHtml(raw)}" target="_blank" rel="noopener" class="btn-edit">🔗 Test Trailer Link</a>`;
+      }
+    };
+
+    window.findYouTubeTrailer = async function() {
+      const q = (document.getElementById("mTitle").value || document.getElementById("autoFetchQuery").value || "").trim();
+      if (!q) return alert("Pehle Movie/Series ka naam likhein!");
+      const st = document.getElementById("autoFetchStatus");
+      try {
+        const media = CURRENT_TYPE === "webseries" ? "tv" : "movie";
+        const sData = await fetchJsonTimeout(`https://api.themoviedb.org/3/search/${media}?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(q)}`, 4500);
+        const hit = sData?.results?.[0];
+        if (hit?.id) {
+          const vData = await fetchJsonTimeout(`https://api.themoviedb.org/3/${media}/${hit.id}/videos?api_key=${TMDB_API_KEY}`, 4500);
+          const vid = (vData?.results || []).find(v => v.site === "YouTube" && v.type === "Trailer") || (vData?.results || []).find(v => v.site === "YouTube");
+          if (vid?.key) {
+            document.getElementById("mTrailer").value = `https://www.youtube.com/watch?v=${vid.key}`;
+            updateTrailerPreview();
+            st.className = "autofetch-status ok"; st.textContent = "✅ YouTube Trailer auto-attached from TMDb!";
+            return;
+          }
+        }
+      } catch (e) {}
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q + " official trailer")}`, "_blank", "noopener");
+    };
 
     function fetchJsonTimeout(url, ms = 5000) {
       const ctrl = new AbortController();
@@ -457,9 +535,7 @@
         "Musical": ["music", "musical"], "Sport": ["sport"], "Superhero": ["superhero"],
         "Documentary": ["documentary"], "Anime": ["anime"], "K-Drama": ["k-drama", "kdrama"]
       };
-      Object.entries(catMap).forEach(([label, keys]) => {
-        if (keys.some(k => combinedText.includes(k))) selectedCats.add(label);
-      });
+      Object.entries(catMap).forEach(([label, keys]) => { if (keys.some(k => combinedText.includes(k))) selectedCats.add(label); });
 
       const langCode = String(originalLang || "").toLowerCase();
       const mappedLang = TMDB_LANG_MAP[langCode] || (langCode ? langCode.charAt(0).toUpperCase() + langCode.slice(1) : "");
@@ -468,28 +544,18 @@
       String(rawText || "").split(/[,+/|]/).forEach(part => {
         const clean = part.trim().toLowerCase();
         if (!clean) return;
-        document.querySelectorAll("#langCheckboxes input").forEach(cb => {
-          if (clean.includes(cb.value.toLowerCase())) selectedLangs.add(cb.value);
-        });
+        document.querySelectorAll("#langCheckboxes input").forEach(cb => { if (clean.includes(cb.value.toLowerCase())) selectedLangs.add(cb.value); });
       });
 
       if (cList.includes("IN") || selectedLangs.has("Hindi")) selectedCats.add(isSeries ? "Web Series" : "Bollywood");
       if (cList.includes("KR") || selectedLangs.has("Korean")) selectedCats.add(isSeries ? "K-Drama" : "Web Series");
       if (cList.includes("JP") || selectedLangs.has("Japanese")) selectedCats.add(selectedCats.has("Animation") ? "Anime" : "Web Series");
-      if (cList.includes("US") || cList.includes("GB") || selectedLangs.has("English")) {
-        if (!selectedCats.has("Bollywood") && !selectedCats.has("South Movies")) selectedCats.add("Hollywood");
-      }
-      if (selectedLangs.has("Tamil") || selectedLangs.has("Telugu") || selectedLangs.has("Malayalam") || selectedLangs.has("Kannada")) {
-        selectedCats.add("South Movies");
-      }
+      if (cList.includes("US") || cList.includes("GB") || selectedLangs.has("English")) { if (!selectedCats.has("Bollywood") && !selectedCats.has("South Movies")) selectedCats.add("Hollywood"); }
+      if (selectedLangs.has("Tamil") || selectedLangs.has("Telugu") || selectedLangs.has("Malayalam") || selectedLangs.has("Kannada")) selectedCats.add("South Movies");
       if (isSeries) selectedCats.add("Web Series");
 
-      if (selectedCats.size) {
-        document.querySelectorAll("#catCheckboxes input").forEach(cb => { cb.checked = selectedCats.has(cb.value); });
-      }
-      if (selectedLangs.size) {
-        document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = selectedLangs.has(cb.value); });
-      }
+      if (selectedCats.size) document.querySelectorAll("#catCheckboxes input").forEach(cb => { cb.checked = selectedCats.has(cb.value); });
+      if (selectedLangs.size) document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = selectedLangs.has(cb.value); });
     }
 
     window.applyTmdbItem = async function(type, tmdbId) {
@@ -498,51 +564,32 @@
       try {
         const d = await fetchJsonTimeout(`https://api.themoviedb.org/3/${type}/${tmdbId}?api_key=${TMDB_API_KEY}&append_to_response=videos,images`, 5000);
         if (!d || d.success === false) throw new Error("TMDb detail unavailable");
-
         const title = type === "tv" ? (d.name || d.original_name) : (d.title || d.original_title);
         const relDate = (type === "tv" ? d.first_air_date : d.release_date) || "";
         const yr = relDate ? relDate.slice(0, 4) : "2026";
         const isSeries = type === "tv";
-
         setContentType(isSeries ? "webseries" : "movie");
         document.getElementById("mTitle").value = `${title} ${yr}`.trim();
         document.getElementById("mYear").value = yr;
         if (d.poster_path) document.getElementById("mPoster").value = TMDB_IMG + d.poster_path;
         if (d.overview) document.getElementById("mStory").value = d.overview;
-
-        if (isSeries && d.number_of_seasons) {
-          document.getElementById("mSeason").value = d.number_of_seasons > 1 ? `S01–S${String(d.number_of_seasons).padStart(2, "0")} COMPLETE` : "S01 COMBINED";
-        }
-
+        if (isSeries && d.number_of_seasons) document.getElementById("mSeason").value = d.number_of_seasons > 1 ? `S01–S${String(d.number_of_seasons).padStart(2, "0")} COMPLETE` : "S01 COMBINED";
         const vids = d.videos?.results || [];
         const trailer = vids.find(v => v.site === "YouTube" && v.type === "Trailer") || vids.find(v => v.site === "YouTube");
         if (trailer?.key) document.getElementById("mTrailer").value = `https://www.youtube.com/watch?v=${trailer.key}`;
-
         const bds = (d.images?.backdrops || []).slice(0, 3).map(b => TMDB_IMG + b.file_path);
         if (bds.length) document.getElementById("mSS").value = bds.join(", ");
         else if (d.backdrop_path) document.getElementById("mSS").value = TMDB_IMG + d.backdrop_path;
-
-        applyAutoCategoriesAndLanguages({
-          genres: (d.genres || []).map(g => g.name),
-          originCountries: d.origin_country || (d.production_countries || []).map(c => c.iso_3166_1),
-          originalLang: d.original_language,
-          rawText: `${title} ${d.overview || ""}`,
-          isSeries
-        });
-
+        applyAutoCategoriesAndLanguages({ genres: (d.genres || []).map(g => g.name), originCountries: d.origin_country || (d.production_countries || []).map(c => c.iso_3166_1), originalLang: d.original_language, rawText: `${title} ${d.overview || ""}`, isSeries });
         const isFuture = relDate && new Date(relDate) > new Date();
         document.getElementById("mComingSoon").value = isFuture ? "true" : "false";
         document.getElementById("upcomingHint").textContent = relDate ? `(${isFuture ? "Upcoming" : "Released"}: ${relDate})` : "";
         toggleComingDate();
         if (isFuture) document.getElementById("mReleaseDate").value = relDate;
-
         grid.style.display = "none";
-        updatePreview(); updateReelPreview();
-        st.className = "autofetch-status ok";
-        st.textContent = `✅ TMDb Auto-Filled: ${title} (${yr}) — Category & Language Auto-Selected!`;
-      } catch (e) {
-        st.className = "autofetch-status err"; st.textContent = "⚠️ TMDb detail fetch failed (VPN/DNS issue).";
-      }
+        updatePreview(); updateTrailerPreview(); updateReelPreview();
+        st.className = "autofetch-status ok"; st.textContent = `✅ TMDb Auto-Filled: ${title} (${yr})`;
+      } catch (e) { st.className = "autofetch-status err"; st.textContent = "⚠️ TMDb detail fetch failed (VPN/DNS issue)."; }
     };
 
     async function tryFallbackSources(q) {
@@ -551,20 +598,17 @@
         const isId = /^tt\d+$/i.test(q);
         const omdb = await fetchJsonTimeout(`https://www.omdbapi.com/?${isId ? `i=${encodeURIComponent(q)}` : `t=${encodeURIComponent(q)}`}&apikey=${OMDB_API_KEY}`, 5000);
         if (omdb?.Response === "True") {
-          const yr = (omdb.Year || "").match(/\d{4}/)?.[0] || "2026";
-          const isSeries = omdb.Type === "series";
+          const yr = (omdb.Year || "").match(/\d{4}/)?.[0] || "2026", isSeries = omdb.Type === "series";
           setContentType(isSeries ? "webseries" : "movie");
-          document.getElementById("mTitle").value = `${omdb.Title} ${yr}`.trim();
-          document.getElementById("mYear").value = yr;
+          document.getElementById("mTitle").value = `${omdb.Title} ${yr}`.trim(); document.getElementById("mYear").value = yr;
           if (omdb.Poster && omdb.Poster !== "N/A") document.getElementById("mPoster").value = omdb.Poster.replace("SX300", "SX1200");
           if (omdb.Plot && omdb.Plot !== "N/A") document.getElementById("mStory").value = omdb.Plot;
           applyAutoCategoriesAndLanguages({ genres: omdb.Genre, originCountries: omdb.Country, rawText: omdb.Language, isSeries });
-          updatePreview(); updateReelPreview();
+          updatePreview(); updateTrailerPreview(); updateReelPreview();
           st.className = "autofetch-status ok"; st.textContent = `✅ OMDb Fallback Filled: ${omdb.Title} (${yr})`;
           return true;
         }
       } catch (e) {}
-
       if (CURRENT_TYPE === "webseries") {
         try {
           const show = await fetchJsonTimeout(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(q)}`, 5000);
@@ -574,29 +618,26 @@
             if (show.image?.original) document.getElementById("mPoster").value = show.image.original;
             if (show.summary) document.getElementById("mStory").value = show.summary.replace(/<[^>]+>/g, "").slice(0, 260);
             applyAutoCategoriesAndLanguages({ genres: show.genres || [], originCountries: show.network?.country?.code ? [show.network.country.code] : [], rawText: show.language || "", isSeries: true });
-            updatePreview(); updateReelPreview();
+            updatePreview(); updateTrailerPreview(); updateReelPreview();
             st.className = "autofetch-status ok"; st.textContent = `✅ TVMaze Fallback Filled: ${show.name}`;
             return true;
           }
         } catch (e) {}
       }
-
       try {
         const it = await fetchJsonTimeout(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=movie&limit=1`, 5000);
         const item = it?.results?.[0];
         if (item?.trackName) {
           const yr = item.releaseDate ? item.releaseDate.slice(0, 4) : "2026";
-          document.getElementById("mTitle").value = `${item.trackName} ${yr}`.trim();
-          document.getElementById("mYear").value = yr;
+          document.getElementById("mTitle").value = `${item.trackName} ${yr}`.trim(); document.getElementById("mYear").value = yr;
           if (item.artworkUrl100) document.getElementById("mPoster").value = item.artworkUrl100.replace("100x100bb", "1200x1800bb");
           if (item.longDescription || item.shortDescription) document.getElementById("mStory").value = (item.longDescription || item.shortDescription).slice(0, 280);
           applyAutoCategoriesAndLanguages({ genres: item.primaryGenreName || "", rawText: item.trackName, isSeries: false });
-          updatePreview(); updateReelPreview();
+          updatePreview(); updateTrailerPreview(); updateReelPreview();
           st.className = "autofetch-status ok"; st.textContent = `✅ iTunes Fallback Filled: ${item.trackName}`;
           return true;
         }
       } catch (e) {}
-
       return false;
     }
 
@@ -604,10 +645,8 @@
       const q = document.getElementById("autoFetchQuery").value.trim();
       if (!q) return alert("Movie/Series name, tt... ID, ya TMDb URL/ID likhein!");
       const btn = document.getElementById("autoFetchBtn"), st = document.getElementById("autoFetchStatus"), grid = document.getElementById("tmdbResultsGrid");
-      btn.disabled = true; btn.innerText = "Fetching...";
-      grid.style.display = "none"; grid.innerHTML = "";
+      btn.disabled = true; btn.innerText = "Fetching..."; grid.style.display = "none"; grid.innerHTML = "";
       st.className = "autofetch-status ok"; st.textContent = "⏳ Searching TMDb (with auto fallback)...";
-
       let tmdbHandled = false;
       try {
         const tmdbUrlMatch = q.match(/themoviedb\.org\/(movie|tv)\/(\d+)/i);
@@ -623,28 +662,12 @@
           const hits = (sData?.results || []).filter(r => r.media_type === "movie" || r.media_type === "tv").slice(0, 6);
           if (hits.length === 1) { await applyTmdbItem(hits[0].media_type, hits[0].id); tmdbHandled = true; }
           else if (hits.length > 1) {
-            grid.innerHTML = hits.map(r => {
-              const name = r.media_type === "tv" ? r.name : r.title;
-              const yr = ((r.media_type === "tv" ? r.first_air_date : r.release_date) || "").slice(0, 4);
-              const img = r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : "";
-              return `<div class="tmdb-card" onclick="applyTmdbItem('${r.media_type}', ${Number(r.id)})"><img src="${escapeHtml(img)}" onerror="this.style.opacity='0.25'" /><div class="tmdb-card-title">${escapeHtml(name)}</div><div class="tmdb-card-meta">${escapeHtml(r.media_type.toUpperCase())} • ${escapeHtml(yr || "—")}</div></div>`;
-            }).join("");
-            grid.style.display = "grid";
-            st.className = "autofetch-status ok"; st.textContent = `✅ ${hits.length} TMDb results mile — click karke choose karein:`;
-            tmdbHandled = true;
+            grid.innerHTML = hits.map(r => { const name = r.media_type === "tv" ? r.name : r.title, yr = ((r.media_type === "tv" ? r.first_air_date : r.release_date) || "").slice(0, 4), img = r.poster_path ? `https://image.tmdb.org/t/p/w200${r.poster_path}` : ""; return `<div class="tmdb-card" onclick="applyTmdbItem('${r.media_type}', ${Number(r.id)})"><img src="${escapeHtml(img)}" onerror="this.style.opacity='0.25'" /><div class="tmdb-card-title">${escapeHtml(name)}</div><div class="tmdb-card-meta">${escapeHtml(r.media_type.toUpperCase())} • ${escapeHtml(yr || "—")}</div></div>`; }).join("");
+            grid.style.display = "grid"; st.className = "autofetch-status ok"; st.textContent = `✅ ${hits.length} TMDb results mile — click karke choose karein:`; tmdbHandled = true;
           }
         }
-      } catch (e) {
-        tmdbHandled = false;
-      }
-
-      if (!tmdbHandled) {
-        const ok = await tryFallbackSources(q);
-        if (!ok) {
-          st.className = "autofetch-status err";
-          st.textContent = "⚠️ TMDb blocked/timeout & fallback sources par match nahi mila.";
-        }
-      }
+      } catch (e) { tmdbHandled = false; }
+      if (!tmdbHandled) { const ok = await tryFallbackSources(q); if (!ok) { st.className = "autofetch-status err"; st.textContent = "⚠️ TMDb blocked/timeout & fallback sources par match nahi mila."; } }
       btn.disabled = false; btn.innerText = "✨ Auto Fill";
     };
 
@@ -709,7 +732,30 @@
     onValue(commentsRef, s => { const d=s.val()||{}; let h=""; Object.keys(d).forEach(mId=>Object.keys(d[mId]||{}).forEach(cId=>{h+=`<div class="m-item"><span>💬 ${escapeHtml(d[mId][cId].text)}</span><button class="btn-del" onclick="remove(ref(db,'comments/${escapeHtml(mId)}/${escapeHtml(cId)}'))">Del</button></div>`;})); document.getElementById("adminCommentsList").innerHTML=h||"<p style='color:#777;'>No comments.</p>"; });
 
     window.bulkReplaceLinks = async () => { const oldD=document.getElementById("oldDomainInput").value.trim(), newD=document.getElementById("newDomainInput").value.trim(); if(!oldD||!newD||!confirm(`Replace "${oldD}" with "${newD}"?`))return; const f=["pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"]; let c=0; for(const id of Object.keys(MOVIES_MAP)){const m=MOVIES_MAP[id],p={};let ch=false;f.forEach(x=>{if(m[x]&&String(m[x]).includes(oldD)){p[x]=String(m[x]).split(oldD).join(newD);ch=true;}});if(ch){await update(ref(db,"movies/"+id),p);c++;}} alert(`✅ Updated ${c}.`); };
-    onValue(settingsRef, s => { const st=s.val()||{}; document.getElementById("tickerInput").value=st.tickerText||""; document.getElementById("cacheVerInput").value=st.cacheVersion||""; });
+    onValue(settingsRef, s => {
+      const st = s.val() || {};
+      document.getElementById("tickerInput").value = st.tickerText || "";
+      document.getElementById("cacheVerInput").value = st.cacheVersion || "";
+      document.getElementById("appVersionInput").value = st.appVersion || "";
+      document.getElementById("minAppVersionInput").value = st.minSupportedVersion || "";
+      document.getElementById("forceUpdateSelect").value = st.forceUpdate ? "true" : "false";
+      document.getElementById("apkUrlInput").value = st.apkUrl || "";
+      document.getElementById("updateMsgInput").value = st.updateMessage || "";
+      document.getElementById("playerjetUrlInput").value = st.playerjetUrl || "https://play.google.com/store/apps/details?id=com.rs.playerjet";
+      document.getElementById("diskwalaUrlInput").value = st.diskwalaUrl || "https://play.google.com/store/apps/details?id=com.diskwalaapp";
+    });
+    document.getElementById("saveForceUpdateBtn").onclick = async () => {
+      await update(settingsRef, {
+        appVersion: document.getElementById("appVersionInput").value.trim(),
+        minSupportedVersion: document.getElementById("minAppVersionInput").value.trim(),
+        forceUpdate: document.getElementById("forceUpdateSelect").value === "true",
+        apkUrl: document.getElementById("apkUrlInput").value.trim(),
+        updateMessage: document.getElementById("updateMsgInput").value.trim(),
+        playerjetUrl: document.getElementById("playerjetUrlInput").value.trim(),
+        diskwalaUrl: document.getElementById("diskwalaUrlInput").value.trim()
+      });
+      alert("✅ Force Update & APK settings saved live!");
+    };
     document.getElementById("saveTickerBtn").onclick = async () => { await update(settingsRef, { tickerText: document.getElementById("tickerInput").value.trim(), cacheVersion: Number(document.getElementById("cacheVerInput").value) || Date.now() }); alert("✅ Updated!"); };
     onValue(adsRef, s => { const a=s.val()||{}; document.getElementById("topAdCode").value=a.topAd||""; document.getElementById("movieAdCode").value=a.movieAd||""; document.getElementById("bottomAdCode").value=a.bottomAd||""; });
     document.getElementById("saveAdsBtn").onclick = async () => { await set(adsRef,{topAd:document.getElementById("topAdCode").value.trim(),movieAd:document.getElementById("movieAdCode").value.trim(),bottomAd:document.getElementById("bottomAdCode").value.trim()}); alert("✅ Ads saved!"); };
@@ -741,7 +787,7 @@
       const langs=m.languagesList||String(m.language||"").split("+").map(s=>s.trim()); document.querySelectorAll("#langCheckboxes input").forEach(cb=>cb.checked=langs.includes(cb.value));
       ["pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"].forEach(f=>document.getElementById(f).value=m[f]||"");
       const c=document.getElementById("episodesContainer"); c.innerHTML=""; if(m.type==="webseries"&&Array.isArray(m.episodes)) m.episodes.forEach(ep=>addEpisodeRow(ep.name,ep.pj,ep.dw));
-      updatePreview(); updateReelPreview(); window.scrollTo(0,0);
+      updatePreview(); updateTrailerPreview(); updateReelPreview(); window.scrollTo(0,0);
     }
 
     window.editMovie = id => { const m=MOVIES_MAP[id]; if(!m)return; document.getElementById("editId").value=id; document.getElementById("formHeading").innerText="✏️ Edit Content"; document.getElementById("saveBtn").innerText="💾 Update Live"; document.getElementById("cancelEditBtn").style.display="block"; fillForm(m); };
@@ -752,9 +798,10 @@
       ["autoFetchQuery","mTitle","mPinOrder","mFranchise","mReleaseDate","mPackMeta","rawFilenameInput","mAudioDialogue","mAudioSampleUrl","mAudioReelUrl","mPoster","mTrailer","mStory","mSS","pj480","pj720","pj1080","pj4k","dw480","dw720","dw1080","dw4k"].forEach(id=>document.getElementById(id).value="");
       document.querySelectorAll("#catCheckboxes input").forEach(cb => { cb.checked = cb.value === "Bollywood"; });
       document.querySelectorAll("#langCheckboxes input").forEach(cb => { cb.checked = cb.value === "Hindi"; });
-      document.getElementById("episodesContainer").innerHTML=""; setContentType("movie"); updatePreview(); updateReelPreview();
+      document.getElementById("episodesContainer").innerHTML=""; setContentType("movie"); updatePreview(); updateTrailerPreview(); updateReelPreview();
     }
     document.getElementById("cancelEditBtn").onclick = resetForm;
+    updateTrailerPreview();
     updateReelPreview();
   </script>
 </body>
